@@ -1,6 +1,5 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import Analytics from "@vercel/analytics/astro";
 import { SEO } from "astro-seo";
 import Background from "../components/ui/Background.astro";
 import Footer from "../components/ui/Footer.astro";
@@ -32,13 +31,13 @@ const {
 <html lang="en">
   <head>
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href= { import.meta.env.BASE_URL + "/favicon.svg" } />
     <meta name="generator" content={Astro.generator} />
     <SEO
       title={title}
       titleTemplate="%s - Astro Framework Theme"
       description="Your comprehensive guide to building modern websites with Astro Framework"
-      canonical="https://ultimate-astro-template.vercel.app/"
+      canonical="https://visus-eurovis.github.io/eurovis2027.de"
       noindex={false}
       nofollow={false}
       openGraph={{
@@ -46,7 +45,7 @@ const {
           title: title || "Astro Framework Theme",
           type: "website",
           image: "/astro-template.png",
-          url: "https://ultimate-astro-template.vercel.app/",
+          url: "https://visus-eurovis.github.io/eurovis2027.de",
         },
         optional: {
           locale: "en_US",
@@ -93,10 +92,10 @@ const {
         link: [
           {
             rel: "canonical",
-            href: "https://ultimate-astro-template.vercel.app/",
+            href: "https://visus-eurovis.github.io/eurovis2027.de/",
           },
-          { rel: "icon", type: "image/png", href: "/favicon.png" },
-          { rel: "apple-touch-icon", href: "/favicon.png" },
+          { rel: "icon", type: "image/png", href: import.meta.env.BASE_URL + "/favicon.ico" },
+          { rel: "apple-touch-icon", href: import.meta.env.BASE_URL + "/favicon.ico" },
         ],
       }}
     />
@@ -113,7 +112,6 @@ const {
       href="https://api.fontshare.com/v2/css?f[]=cal-sans@400,500,600&display=swap"
       rel="stylesheet"
     />
-    <Analytics />
   </head>
   <body
     class="m-0 min-h-screen relative font-sans"
