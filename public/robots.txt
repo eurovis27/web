@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Sitemap: https://visus-eurovis.github.io/eurovis2027.de/
+
+# Block access to admin or sensitive areas if needed
+# Disallow: /admin/
+# Disallow: /private/

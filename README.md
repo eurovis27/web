@@ -2,6 +2,9 @@
 
 This is the Webite of the 29th EuroVis 2027 conference hosted by the [Visualization Research Center (VISUS)](https://www.visus.uni-stuttgart.de/en/) of the University of Stuttgart.
 
+## Theme
+[UltimateAstroTemplate](https://github.com/Marve10s/UltimateAstroTemplate)
+
 ## Local usage
 All commands are run from the root of the project, from a terminal:
 
