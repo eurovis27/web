@@ -1,0 +1,35 @@
+summary {
+    display: flex;
+    align-items: center;
+    list-style: none; /* Firefox, Chrome, Safari, Edge */
+}
+
+summary::-webkit-details-marker {
+    display: none;  /* Safari / Chrome */
+}
+
+/* Custom arrow */
+summary::before {
+    font-size: 3rem;
+    line-height: 1;
+    content: "▸";
+    display: inline-block;
+    margin-left: 0;
+    transition: transform 0.2s;
+}
+
+summary:hover {
+  cursor: pointer;
+}
+
+/* Rotate the arrow when the element is open */
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+details {
+    border: 2px solid currentColor;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    margin: 0.5rem;
+}

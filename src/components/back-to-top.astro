@@ -1,0 +1,50 @@
+---
+// Usage: 
+// import BackToTop from '../../components/back-to-top.astro'; 
+// <BackToTop /> 
+
+// Interface for the component props
+interface Props {
+  url?: string;
+}
+
+const { url = "#top" } = Astro.props;
+---
+
+
+<!-- CSS ---------------------------------------------------------- -->
+<style>
+
+  .back-to-top {
+    display: flex;
+    justify-content: flex-end;
+    margin: 1rem 0;
+  }
+
+  .top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+  }
+
+  .triangle {
+    width: 0;
+    height: 0;
+    border-left: 0.4rem solid transparent;
+    border-right: 0.4rem solid transparent;
+    border-bottom: 0.6rem solid currentColor; /* Use currentColor to match text color */
+    display: inline-block;
+  }
+
+</style>
+
+
+<!-- HTML ------------------------------------------------------- -->
+<div class="back-to-top">
+  <a href={url} class="top-link" aria-label="Back to top">
+    <span class="triangle"></span>
+    <span class="label">top</span>
+  </a>
+</div>
+
