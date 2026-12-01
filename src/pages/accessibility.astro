@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/layout-main.astro";
+
+import * as Accessibility from "../components/accessibility.mdx";
+---
+
+<!-- HTML ------------------------------------------------------- -->
+<Layout frontmatter={{ title: Accessibility.frontmatter.title, parent: Accessibility.frontmatter.parent, description: Accessibility.frontmatter.description }}>
+
+    <Accessibility.Content />
+
+</Layout>
