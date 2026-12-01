@@ -1,5 +1,10 @@
 [
   {
+    "category": "Panels & Tutorials",
+    "type": "Panel Interest Survey",
+    "originalDate": "2026-12-11T23:59:59-12:00"
+  },
+  {
     "category": "Workshops",
     "type": "Proposal Submission",
     "originalDate": "2026-10-12T23:59:59-12:00"
@@ -87,7 +92,7 @@
   },
   {
 	"category": "Short Papers",
-    "type": "Submission Deadline",
+    "type": "Submission",
     "originalDate": "2027-02-17T23:59:59-12:00"
   },
   {
@@ -102,7 +107,7 @@
   },
   {
 	"category": "Short Papers",
-    "type": "Revision Deadline (Conditionally Accepted Papers)",
+    "type": "Revision (Conditionally Accepted Papers)",
     "originalDate": "2027-04-21T23:59:59-12:00"
   },
   {
