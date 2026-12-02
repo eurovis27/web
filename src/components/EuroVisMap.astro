@@ -359,10 +359,8 @@ import "../styles/leaflet.css";
 />*/
 ---
 
-<div class="map-container">
-    <div id="map" data-conferences={jsonData}></div>
-</div>
 
+<!-- CSS -------------------------------------------------------- -->
 <style is:global>
     .map-label {
         background: rgba(255, 255, 255, 0.8) !important;
@@ -436,6 +434,14 @@ import "../styles/leaflet.css";
     }
 </style>
 
+
+<!-- HTML ------------------------------------------------------- -->
+<div class="map-container">
+    <div id="map" data-conferences={jsonData}></div>
+</div>
+
+
+<!-- JAVA SCRIPT ------------------------------------------------- -->
 <script>
     import L from "leaflet";
 

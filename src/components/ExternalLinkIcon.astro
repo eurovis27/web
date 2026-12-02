@@ -2,21 +2,40 @@
 {/* Inline Content: Icon marking a link as external. Place it inside the <a> element, after the link text. */}
 ---
 
-<svg class="external-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="0.9em" height="0.9em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span class="sr-only">(external link)</span>
-
+<!-- CSS -------------------------------------------------------- -->
 <style>
     .external-icon {
-        display:                inline-block;
-        vertical-align:         -0.1em;
-        margin-left:            0.25rem;
+        display: inline-block;
+        vertical-align: -0.1em;
+        margin-left: 0.25rem;
     }
 
     .sr-only {
-        position:               absolute;
-        width:                  1px;
-        height:                 1px;
-        overflow:               hidden;
-        clip:                   rect(0, 0, 0, 0);
-        white-space:            nowrap;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
     }
 </style>
+
+<!-- HTML ------------------------------------------------------- -->
+<svg
+    class="external-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width="0.9em"
+    height="0.9em"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+>
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    <polyline points="15 3 21 3 21 9" />
+    <line x1="10" y1="14" x2="21" y2="3" />
+</svg>
+<span class="sr-only">(external link)</span>
