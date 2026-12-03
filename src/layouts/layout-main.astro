@@ -43,7 +43,7 @@ const colorOrange      = "rgb(239, 152,   0)";
         <link rel="icon" href= {import.meta.env.BASE_URL + "favicon-16x16.png"}  type="image/png"/> 
         <link rel="icon" href= {import.meta.env.BASE_URL + "favicon-32x32.png"}  type="image/png"/> 
         <link rel="icon" href= {import.meta.env.BASE_URL + "favicon-96x96.png"}  type="image/png"/> 
-		<title>EuroVis27 - Stuttgart</title>
+		<title>EuroVis27 - {title}</title>
     <SEO
         title={title}
         titleTemplate="%s - EuroVis 2027"
@@ -65,7 +65,7 @@ const colorOrange      = "rgb(239, 152,   0)";
             optional: {
                 locale: "en_US",
                 siteName: "EuroVis 2027",
-                description: {description},
+                description: description, 
             },
         }}
     />
@@ -87,7 +87,7 @@ const colorOrange      = "rgb(239, 152,   0)";
             colorOrange={colorOrange}
         />
 
-        <div class="content">
+        <div class="content" role="main" aria-label="main">
             <slot /> <!-- Content of the page -->
         </div>
 
@@ -114,7 +114,7 @@ const colorOrange      = "rgb(239, 152,   0)";
         display:            grid;
         grid-template-rows: auto 1fr auto;
         font-family:        var(--font-roboto-regular), system-ui, -apple-system, sans-serif; 
-        line-height:        1.25; 
+        line-height:        1.5; 
     }
 
     header {
@@ -162,7 +162,7 @@ const colorOrange      = "rgb(239, 152,   0)";
     }
 
     figcaption {
-        color:              var(--colorLightBlue);
+        color:              var(--colorMediumBlue);
         text-align:         center;
         font-family:        var(--font-roboto-condensed), system-ui, -apple-system, sans-serif; 
         font-size:          small;
