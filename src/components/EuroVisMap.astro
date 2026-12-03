@@ -521,7 +521,7 @@ import "../styles/leaflet.css";
         // Add OpenStreetMap tile layer
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution:
-                '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+                '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" alt="OpenStreetMap Website">OpenStreetMap</a> contributors',
         }).addTo(map);
 
         // count the number of conferences which have the color black
@@ -545,7 +545,7 @@ import "../styles/leaflet.css";
             // Create the main container div
             const div = L.DomUtil.create("div", "info legend");
             div.innerHTML =
-                '<h4 style="margin: 0 0 8px 0; font-size: 14px;">Timeline</h4>';
+                '<h2 style="margin: 0 0 8px 0; font-size: 14px;">Timeline</h2>';
 
             const processedColors = Object.values(
                 conferences.reduce((acc: any, curr) => {
@@ -610,7 +610,7 @@ import "../styles/leaflet.css";
         <div style="padding: 5px;">
           <strong>EuroVis ${conf.years.sort((a, b) => a - b).join(", ")}</strong><br />
           ${conf.city}, ${conf.country}<br />
-          ${conf.url ? `<a href="${conf.url}" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none;">Visit Website</a>` : "<em>No website available</em>"}
+          ${conf.url ? `<a href="${conf.url}" alt="Conference Website" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none;">Visit Website</a>` : "<em>No website available</em>"}
         </div>
       `;
 
