@@ -359,7 +359,6 @@ import "../styles/leaflet.css";
 />*/
 ---
 
-
 <!-- CSS -------------------------------------------------------- -->
 <style is:global>
     .map-label {
@@ -367,7 +366,7 @@ import "../styles/leaflet.css";
         border: 1px solid #ccc !important;
         border-radius: 4px !important;
         padding: 1px 6px !important;
-        font-size: 11px !important;
+        font-size: 0.75rem !important;
         font-weight: bold !important;
         color: #333 !important;
         white-space: nowrap !important;
@@ -408,12 +407,10 @@ import "../styles/leaflet.css";
 
     /* Year text styling */
     .legend-row span {
-        font-size: 12px;
+        font-size: 1rem;
         font-weight: 500;
     }
-</style>
 
-<style>
     .map-container {
         width: 100%;
         height: 900px; /* Adjust height as needed */
@@ -430,8 +427,20 @@ import "../styles/leaflet.css";
     /* Ensure popup text looks good */
     .leaflet-popup-content {
         font-family: sans-serif;
-        line-height: 1.4;
+        line-height: 1.5;
     }
+
+    .leaflet-touch .leaflet-control-zoom-in,
+    .leaflet-touch .leaflet-control-zoom-out {
+        min-width: 44px;
+        min-height: 44px;
+        line-height: 44px;
+        font-size: 32px;   /* 44px is quite large; adjust to taste */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+        
 </style>
 
 
@@ -446,7 +455,6 @@ import "../styles/leaflet.css";
     import L from "leaflet";
 
     function sampleParaViewBlackBody(steps) {
-
         if (!steps || steps < 1) return [];
 
         // Official ParaView control points for Black-Body Radiation
@@ -500,9 +508,7 @@ import "../styles/leaflet.css";
         return colors;
     }
 
-
     function initMap() {
-
         const mapElement = document.getElementById("map");
         if (!mapElement) return;
 
@@ -513,10 +519,9 @@ import "../styles/leaflet.css";
 
         // Initialize the map centered on Europe
         const map = L.map("map", {
-                //scrollWheelZoom: false
-                touchZoom: false
-            }
-        ).setView([50, 10], 5);
+            //scrollWheelZoom: false
+            touchZoom: false,
+        }).setView([50, 10], 5);
 
         // Add OpenStreetMap tile layer
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -545,7 +550,7 @@ import "../styles/leaflet.css";
             // Create the main container div
             const div = L.DomUtil.create("div", "info legend");
             div.innerHTML =
-                '<h2 style="margin: 0 0 8px 0; font-size: 14px;">Timeline</h2>';
+                '<h2 style="margin: 0 0 8px 0; font-size: 1rem;">Timeline</h2>';
 
             const processedColors = Object.values(
                 conferences.reduce((acc: any, curr) => {
@@ -574,11 +579,11 @@ import "../styles/leaflet.css";
                     yearstring = entry.years[0];
                 }
                 div.innerHTML += `
-                <div class="legend-row">
-                    <i style="background: ${entry.color}"></i>
-                    <span>${yearstring}</span>
-                </div>
-            `;
+                    <div class="legend-row">
+                        <i style="background: ${entry.color}"></i>
+                        <span>${yearstring}</span>
+                    </div>
+                    `;
             });
 
             return div;
@@ -607,35 +612,38 @@ import "../styles/leaflet.css";
         // Add markers
         processedConferences.reverse().forEach((conf: any) => {
             const popupContent = `
-        <div style="padding: 5px;">
-          <strong>EuroVis ${conf.years.sort((a, b) => a - b).join(", ")}</strong><br />
-          ${conf.city}, ${conf.country}<br />
-          ${conf.url ? `<a href="${conf.url}" alt="Conference Website" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none;">Visit Website</a>` : "<em>No website available</em>"}
-        </div>
-      `;
+                <div style="padding: 5px;">
+                    <strong>EuroVis ${conf.years.sort((a, b) => a - b).join(", ")}</strong><br />
+                    ${conf.city}, ${conf.country}<br />
+                    ${conf.url ? `<a href="${conf.url}" alt="Conference Website" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none;">Visit Website</a>` : "<em>No website available</em>"}
+                </div>
+                `;
 
             let marker = 0;
             if (conf.colors.length > 1) {
                 const inlineStyle = `
-            width: 100%; 
-            height: 100%; 
-            border-radius: 50%; 
-            background: linear-gradient(90deg, ${conf.colors[0]} 50%, ${conf.colors[1]} 50%);
-            border: 3px solid #ffffff;
-        `;
+                    width: 100%; 
+                    height: 100%; 
+                    border-radius: 50%; 
+                    background: linear-gradient(90deg, ${conf.colors[0]} 50%, ${conf.colors[1]} 50%);
+                    border: 3px solid #ffffff;
+                    `;
+
                 const dynamicIcon = L.divIcon({
                     className: "split-circle-wrapper", // Keeps standard layout class separate
-                    html: `<div style="${inlineStyle}"></div>`,
-                    iconSize: 16, // Size of the marker in pixels
-                    iconAnchor: [12, 12], // Centers the anchor directly in the middle
+                    html: `<div aria-label="Icon" style="${inlineStyle}"></div>`,
+                    iconSize: 44, // Size of the marker in pixels
+                    iconAnchor: [22, 22], // Centers the anchor directly in the middle
                 });
+
                 marker = L.marker([conf.lat, conf.lng], {
                     icon: dynamicIcon,
                 }).addTo(map);
+
             } else {
                 let col = conf.colors[0];
                 marker = L.circleMarker([conf.lat, conf.lng], {
-                    radius: 8,
+                    radius: 22,
                     fillColor: col,
                     color: "#fff", // Border color
                     weight: 2,
@@ -661,6 +669,7 @@ import "../styles/leaflet.css";
 
     // Initialize on page load
     document.addEventListener("DOMContentLoaded", initMap);
+
     // For Astro transitions/client-side navigation
     document.addEventListener("astro:page-load", initMap);
 

@@ -8,6 +8,9 @@
     width:                  100%;
     max-width:              100%;
     box-sizing:             border-box;
+    list-style:             none;
+    padding:                0;
+    margin:                 0;
 }
 
 .logo-grid > * {
