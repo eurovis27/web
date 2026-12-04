@@ -56,7 +56,6 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         }
     }
 
-
 </script>
 
 
@@ -76,6 +75,12 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         background-color:       var(--colorMediumBlue);
     }
     
+    .menuItems {
+        list-style:             none;
+        padding:                0;
+        margin:                 0;
+    }
+
     .menu {
         float:                  left;
         padding:                0;
@@ -303,74 +308,86 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         <!-- Additional elements for responsive menu on smaller screens  -->
         <a href="javascript:void(0)" class="closeButton" onclick="closeOverlayMenu()">&times;</a>
 
-        <div class="menu menu-home">
-            <a href={import.meta.env.BASE_URL}>Home</a>
-            <div class="submenu submenu-home">
+            <ul class="menuItems">
+            <li class="menu menu-home">
+                <a href={import.meta.env.BASE_URL}>Home</a>
+                <div class="submenu submenu-home">
 
-            </div>
-        </div>
-        
-        <div class="menu menu-prog">
-            <button onclick="menuButtonClick(this)">Program</button>
-            <div class="submenu submenu-prog">
-                <a href={import.meta.env.BASE_URL + "program/full-program/"}>Full Program</a>
-                <a href={import.meta.env.BASE_URL + "program/workshops/"}>Workshops</a>
-                <a href={import.meta.env.BASE_URL + "program/invited-speakers/"}>Invited Speakers</a>
-                <a href={import.meta.env.BASE_URL + "program/awards/"}>Awards</a>
-            </div>
-        </div>
-        
-        <div class="menu menu-subm">
-            <button onclick="menuButtonClick(this)">Submissions</button>
-            <div class="submenu submenu-subm">
-                <a href={import.meta.env.BASE_URL + "submissions/all-deadlines/"}>Important Dates</a>
-                <a href={import.meta.env.BASE_URL + "submissions/full-papers/"}>Full Papers</a>
-                <a href={import.meta.env.BASE_URL + "submissions/short-papers/"}>Short Papers</a>
-                <a href={import.meta.env.BASE_URL + "submissions/stars/"}>STARs</a>
-                <a href={import.meta.env.BASE_URL + "submissions/posters-demos/"}>Posters & Demos</a>
-                <a href={import.meta.env.BASE_URL + "submissions/panels-tutorials/"}>Panels & Tutorials</a>
-                <a href={import.meta.env.BASE_URL + "submissions/workshops/"}>Workshops</a>
-                <a href={import.meta.env.BASE_URL + "submissions/dirk-bartz-prize/"}>Dirk Bartz Prize</a>
-                <a href={import.meta.env.BASE_URL + "submissions/reviewer-guidelines/"}>Reviewer Guidelines</a>
-                <a href={import.meta.env.BASE_URL + "submissions/author-guidelines/"}>Author Guidelines</a>
-            </div>
-        </div>
-        
-        <div class="menu menu-atte">
-            <button onclick="menuButtonClick(this)">Attendance</button>
-            <div class="submenu submenu-atte">
-                <a href={import.meta.env.BASE_URL + "attendance/registration/"}>Registration</a>
-                <a href={import.meta.env.BASE_URL + "attendance/venue-accomodation/"}>Venue & Accomodation</a>
-                <a href={import.meta.env.BASE_URL + "attendance/social-events/"}>Social Events</a>
-            </div>
-        </div>
-        
-        <div class="menu menu-colo">
-            <button onclick="menuButtonClick(this)"><span class="avoidwrap">Co-located Events</span></button>
-            <div class="submenu submenu-colo">
-                <a href="https://egpgv-symposium.github.io/2027/">EGPGV<ExternalLinkIcon /></a>
-                <a href="https://www.eurova.org/eurova-2027">EuroVA<ExternalLinkIcon /></a>
-                <hr class="submenu-divider" />
-                <a href={import.meta.env.BASE_URL + "co-located-events/qivc/"}>QiVC</a>
-            </div>
-        </div> 
+                </div>
+            </li>
+            
+            <li class="menu menu-prog">
+                <button onclick="menuButtonClick(this)">Program</button>
+                <div class="submenu submenu-prog">
+                    <ul class="linklist">
+                        <li><a href={import.meta.env.BASE_URL + "program/full-program/"}>Full Program</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "program/workshops/"}>Workshops</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "program/invited-speakers/"}>Invited Speakers</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "program/awards/"}>Awards</a></li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li class="menu menu-subm">
+                <button onclick="menuButtonClick(this)">Submissions</button>
+                <div class="submenu submenu-subm">
+                    <ul class="linklist">
+                        <li><a href={import.meta.env.BASE_URL + "submissions/all-deadlines/"}>Important Dates</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/full-papers/"}>Full Papers</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/short-papers/"}>Short Papers</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/stars/"}>STARs</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/posters-demos/"}>Posters & Demos</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/panels-tutorials/"}>Panels & Tutorials</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/workshops/"}>Workshops</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/dirk-bartz-prize/"}>Dirk Bartz Prize</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/reviewer-guidelines/"}>Reviewer Guidelines</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "submissions/author-guidelines/"}>Author Guidelines</a></li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li class="menu menu-atte">
+                <button onclick="menuButtonClick(this)">Attendance</button>
+                <div class="submenu submenu-atte">
+                    <ul class="linklist">
+                        <li><a href={import.meta.env.BASE_URL + "attendance/registration/"}>Registration</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "attendance/venue-accomodation/"}>Venue & Accomodation</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "attendance/social-events/"}>Social Events</a></li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li class="menu menu-colo">
+                <button onclick="menuButtonClick(this)"><span class="avoidwrap">Co-located Events</span></button>
+                <div class="submenu submenu-colo">
+                    <ul class="linklist">
+                        <li><a href="https://egpgv-symposium.github.io/2027/">EGPGV<ExternalLinkIcon /></a></li>
+                        <li><a href="https://www.eurova.org/eurova-2027">EuroVA<ExternalLinkIcon /></a></li>
+                        <li><hr class="submenu-divider" /></li>
+                        <li><a href={import.meta.env.BASE_URL + "co-located-events/qivc/"}>QiVC</a></li>
+                    </ul>
+                </div>
+            </li> 
 
-        <div class="menu menu-orga">
-            <button onclick="menuButtonClick(this)">Organization</button>
-            <div class="submenu submenu-orga">
-                <a href={import.meta.env.BASE_URL + "organization/code-of-conduct/"}>Code of Conduct</a>
-                <a href={import.meta.env.BASE_URL + "organization/conference-committee/"}>Conference Committee</a>
-                <a href={import.meta.env.BASE_URL + "organization/program-committee/"}>Program Committee</a>
-                <a href={import.meta.env.BASE_URL + "organization/contact/"}>Contact</a>
-            </div>
-        </div>        
+            <li class="menu menu-orga">
+                <button onclick="menuButtonClick(this)">Organization</button>
+                <div class="submenu submenu-orga">
+                    <ul class="linklist">
+                        <li><a href={import.meta.env.BASE_URL + "organization/code-of-conduct/"}>Code of Conduct</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "organization/conference-committee/"}>Conference Committee</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "organization/program-committee/"}>Program Committee</a></li>
+                        <li><a href={import.meta.env.BASE_URL + "organization/contact/"}>Contact</a></li>
+                    </ul>
+                </div>
+            </li>        
 
-        <div class="menu menu-arch">
-            <a href={import.meta.env.BASE_URL + "archive/"}>Previous Events</a>
-            <div class="submenu submenu-arch">
+            <li class="menu menu-arch">
+                <a href={import.meta.env.BASE_URL + "archive/"}>Previous Events</a>
+                <div class="submenu submenu-arch">
 
-            </div>
-        </div>
+                </div>
+            </li>
+        </ul>
 
     </div>
 

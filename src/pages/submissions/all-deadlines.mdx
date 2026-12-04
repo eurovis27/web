@@ -29,13 +29,18 @@ export const groupedDeadlines = sortedDeadlines.reduce((groups, item) => {
 
 <style>
     {`
-        td {
+        td, th {
             min-width:       25rem;
+        }
+
+        th {
+            font-weight:     bold;
+            text-align:      left;
         }
 
         @media screen and (max-width: 720px) {
 
-            td {
+            td, th {
                 min-width:    0rem;
             }
         }
@@ -50,12 +55,18 @@ export const groupedDeadlines = sortedDeadlines.reduce((groups, item) => {
   <div key={category} className="category-section" style={{ marginBottom: '2rem' }}>
     
     {/* Small heading for each category */}
-    <h3>{category}</h3>
+    <h2>{category}</h2>
     
-    <table>
+    <table roel="table">
+      <thead>
+        <tr>
+          <th role="columnheader">Type</th>
+          <th role="columnheader">Deadline</th>
+        </tr>
+      </thead>
       <tbody>
         {items.map((item) => (
-          <tr>
+          <tr role="row">
             <td>{item.data.type}</td>
             <td>
               <DeadlineItem category={item.data.category} type={item.data.type} hideType />
