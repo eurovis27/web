@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # draw.io backup files
 /doc/*.bkp
+
+# the cached compressed images
+.cache/png-opt/

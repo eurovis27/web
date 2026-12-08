@@ -32,7 +32,7 @@ export default defineConfig({
             HTML: true,
             // images imported as assets are already optimized as webp.
             // if you have images in your /public directory, you may want to compress them with this package.
-            Image: true,
+            Image: false,
             // javascript is already minified by vite; enabling this option only reduces file size by < 1%, so skip.
             JavaScript: false,
             // markup in any imported SVGs needs to be minified to remove comments etc.
