@@ -20,6 +20,12 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v6
+      - name: Cache compressed images
+        uses: actions/cache@v6
+        with:
+          path: .cache/png-opt
+          key: png-opt-${{ hashFiles('package-lock.json', 'public/**/*.png', 'src/**/*.png') }}
+          restore-keys: png-opt-
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         # with:
