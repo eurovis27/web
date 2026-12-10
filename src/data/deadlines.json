@@ -119,5 +119,30 @@
 	"category": "Short Papers",
     "type": "Camera-Ready Version (Conditionally Accepted Papers)",
     "originalDate": "2027-04-29T23:59:59-12:00"
+  },
+  {
+    "category": "Posters & Demos",
+    "type": "Submission",
+    "originalDate": "2027-03-26T23:59:59-12:00"
+  },
+  {
+    "category": "Posters & Demos",
+    "type": "Fast-track transfer expression of interest",
+    "originalDate": "2027-04-07T23:59:59-12:00"
+  },
+  {
+    "category": "Posters & Demos",
+    "type": "Fast-track transfer submission",
+    "originalDate": "2027-04-14T23:59:59-12:00"
+  },
+  {
+    "category": "Posters & Demos",
+    "type": "Decision Notification",
+    "originalDate": "2027-04-20T23:59:59-12:00"
+  },
+  {
+    "category": "Posters & Demos",
+    "type": "Camera-Ready Version",
+    "originalDate": "2027-04-27T23:59:59-12:00"
   }
 ]
