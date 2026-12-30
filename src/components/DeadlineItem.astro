@@ -3,17 +3,25 @@
 
 import { getCollection } from "astro:content";
 
+interface DeadlineItem {
+	category: string;
+	type: string;
+	originalDate: string;
+	extendedDate?: string;
+}
+
 interface Props {
 	category: string;
 	type: string;
+	item?: DeadlineItem;
 	hideCategory?: boolean;
 	hideType?: boolean;
 }
 
-const { category, type, hideCategory = true, hideType = false } = Astro.props;
+const { category, type, hideCategory = true, hideType = false, item = null } = Astro.props;
 
 const allDeadlines = await getCollection("deadlines");
-const deadline = allDeadlines.find(
+const deadline = item ? item : allDeadlines.find(
 	(d) =>
 		d.data.category.toLowerCase() === category.toLowerCase() &&
 		d.data.type.toLowerCase() === type.toLowerCase(),
