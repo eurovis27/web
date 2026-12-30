@@ -18,7 +18,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@playform/compress": "^0.2.3",
     "astro": "^7.4.11",
-    "astro-compressor": "^2.0.1",
+    "astro-compressor": "^2.0.0",
     "astro-mail-obfuscation": "^3.0.1",
     "astro-seo": "^1.1.0",
     "leaflet": "^1.9.4",

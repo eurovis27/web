@@ -1,0 +1,112 @@
+---
+layout:      "../../layouts/layout-main.astro"
+title:       "Call for Student Volunteers"
+parent:      "Organization"
+description: "Details for the call for student Volunteers."
+---
+import { getCollection } from 'astro:content';
+import DeadlineItem from '../../components/DeadlineItem.astro';
+
+export const dates = await getCollection('svDeadlines');
+
+<style>
+    {`
+        td, th {
+            min-width:       25rem;
+        }
+
+        th {
+            font-weight:     bold;
+            text-align:      left;
+        }
+
+        @media screen and (max-width: 720px) {
+
+            td, th {
+                min-width:    0rem;
+            }
+        }
+
+    `}
+</style>
+
+# Call for Student Volunteers
+
+Student volunteers are one part of a successful conference—and it's a fun experience to boot! As a student volunteer, you take the helm of the registration desk, guide attendees, stay watch at the room entrances, and hand over microphones to audience members in a session. 
+### Important Dates
+
+
+<table role="table">
+    <thead>
+    <tr>
+        <th role="columnheader">Type</th>
+        <th role="columnheader">Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    {dates.map((item) => (
+          <tr role="row">
+            <td>{item.data.type}</td>
+            <td>
+              <DeadlineItem item={item.data} category={item.data.category} type={item.data.type} hideType />
+            </td>
+          </tr>
+        ))}
+    </tbody>
+</table>
+
+### How to become a Student Volunteer?
+You must be enrolled as a full- or part-time bachelors, masters, or PhD student for the duration of the conference to be a student volunteer. Beyond that, simply fill out the application form at this link: [https://www2.visus.uni-stuttgart.de/limesurvey/index.php?r=survey/index&sid=615685&lang=en](https://www2.visus.uni-stuttgart.de/limesurvey/index.php?r=survey/index&sid=615685&lang=en).
+
+### What are the duties?
+During the conference, you are the oil keeping the clockwork of EuroVis 2027 running! Student volunteers have a variety of responsibilities. Here is a non-exhaustive list of your most important tasks:
+- Registration desk
+- Coat check
+- Handing out microphones
+- Keeping watch at session doors
+- Keeping watch that only registered attendees are present
+- Providing directions
+- Helping with the social event
+- Notifying the chairs if there is a problem
+
+You will be expected to work around 15 hours over the complete conference duration, which means that you will have time to freely roam for at least half of the conference!
+
+### What are the perks?
+As a student volunteer, you get the opportunity to experience a scientific conference up close, get to know other researchers in the field, and explore the wider Stuttgart area.
+- Free full registration (including social events)
+- Student volunteer party
+- Student volunteer t-shirt
+
+### How are Student Volunteers selected?
+We aim to create an inclusive and diverse team of student volunteers to mirror the spirit held by the visualization research community. The following information will be used to judge each applicant, so that a multitude of persons in varying circumstances can have the opportunity to attend the conference:
+- Country
+- Gender
+- Affiliation
+- Presentation at the Conference
+- Previous experience at scientific conferences
+- Student type (whether you are a bachelors, masters, or PhD student)
+
+If you have any questions about the work as a student volunteer work or the selection process, feel free to contact us at [sv@eurovis.org](mailto:sv@eurovis.org)
+
+
+#### Code of Conduct
+We wish to create a smooth, professional, and welcoming experience for everyone. By volunteering, you agree to follow these guidelines to help us achieve that goal.
+
+1. **Inclusiveness & Respect**
+EuroVis 2027 welcomes researchers from diverse cultural, professional, and scientific backgrounds. As a Student Volunteer—even when you're off duty—treat all attendees, speakers, organizers, and fellow volunteers with courtesy and respect. Your positive attitude helps create a welcoming and inclusive environment for all.
+
+2. **Commitment & Reliability**
+You commit to fulfilling your assigned shifts and attending required orientation sessions. Arrive on time, stay at your post as expected, and keep breaks reasonable. If you are unable to attend a shift, inform the Student Volunteer Chair or an organizer as soon as possible.
+
+3. **Attire & Identification**
+To be easily recognizable, wear your Student Volunteer t-shirt and ID badge visibly at all times during shifts. Since you may need to wear the t-shirt on multiple days, consider layering it over your regular clothing. A presentable appearance helps maintain a professional and approachable image.
+
+4. **Information Security Awareness**
+Never leave your personal devices unlocked or unattended, and do not plug in unknown USB drives or external devices. If you see an attendee leaving their belongings unsecured, kindly remind them. Report any suspicious activity to an organizer or security staff immediately.
+
+5. **Helpfulness & Problem-Solving**
+As a first point of contact for attendees, be proactive, assist with questions, and provide directions. Keep personal phone use to a minimum and avoid disruptive behavior to remain approachable. If unsure about anything, ask a fellow Student Volunteer, the Student Volunteer Chair, or an organizer for help.
+
+6. **Accountability**
+Your role directly impacts the conference experience. Failure to follow these guidelines may result in a warning or, in serious cases, the loss of your volunteer status and access to the conference.
+Your dedication makes a difference—thank you for offering your help!
